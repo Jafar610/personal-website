@@ -43,10 +43,32 @@ body {
   height: 70px;
 }
 
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-logo img {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #e74c3c;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(231, 76, 60, 0.2);
+}
+
+.nav-logo img:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+}
+
 .nav-logo h2 {
   font-size: 1.8rem;
   font-weight: 700;
   color: #2c3e50;
+  margin: 0;
 }
 
 .nav-logo span {
@@ -412,7 +434,7 @@ body {
 .skill-icon {
   width: 60px;
   height: 60px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #e448cf 0%, #764ba2 100%);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -437,7 +459,7 @@ body {
 
 .skill-progress {
   height: 100%;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #ea66d2 0%, #764ba2 100%);
   border-radius: 4px;
   width: 0;
   transition: width 2s ease 0.5s;
@@ -495,7 +517,7 @@ body {
   left: -100%;
   width: 100%;
   height: 100%;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #e24dae 0%, #764ba2 100%);
   transition: left 0.3s ease;
   z-index: 1;
 }
@@ -517,7 +539,7 @@ body {
 .service-icon {
   width: 80px;
   height: 80px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #ea66d8 0%, #764ba2 100%);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -699,7 +721,7 @@ body {
 .contact-icon {
   width: 60px;
   height: 60px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #ea66ba 0%, #764ba2 100%);
   border-radius: 50%;
   display: flex;
   align-items: center;
