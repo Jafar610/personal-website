@@ -106,10 +106,19 @@ if (statsSection) {
   statsObserver.observe(statsSection);
 }
 
-// Portfolio filtering
+// Portfolio filtering with enhanced animations
 const filterButtons = document.querySelectorAll(".filter-btn");
 const portfolioItems = document.querySelectorAll(".portfolio-item");
+const portfolioGrid = document.querySelector(".portfolio-grid");
 
+// Initialize portfolio items
+portfolioItems.forEach((item, index) => {
+  item.style.opacity = "0";
+  item.style.transform = "scale(0.8) translateY(20px)";
+  item.style.transition = "all 0.4s ease";
+});
+
+// Filter functionality
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
     // Remove active class from all buttons
@@ -119,18 +128,150 @@ filterButtons.forEach((button) => {
 
     const filterValue = button.getAttribute("data-filter");
 
+    // Hide all items first
     portfolioItems.forEach((item) => {
-      if (
-        filterValue === "all" ||
-        item.getAttribute("data-category") === filterValue
-      ) {
-        item.style.display = "block";
-        item.style.animation = "fadeIn 0.5s ease forwards";
-      } else {
-        item.style.display = "none";
-      }
+      item.style.opacity = "0";
+      item.style.transform = "scale(0.8) translateY(20px)";
     });
+
+    // Show filtered items with staggered animation
+    setTimeout(() => {
+      let visibleIndex = 0;
+      portfolioItems.forEach((item) => {
+        if (
+          filterValue === "all" ||
+          item.getAttribute("data-category") === filterValue
+        ) {
+          item.style.display = "block";
+          setTimeout(() => {
+            item.style.opacity = "1";
+            item.style.transform = "scale(1) translateY(0)";
+          }, visibleIndex * 100);
+          visibleIndex++;
+        } else {
+          item.style.display = "none";
+        }
+      });
+    }, 200);
   });
+});
+
+// Portfolio lightbox functionality
+const createLightbox = () => {
+  const lightbox = document.createElement("div");
+  lightbox.className = "lightbox";
+  lightbox.innerHTML = `
+    <div class="lightbox-content">
+      <span class="lightbox-close">&times;</span>
+      <img class="lightbox-image" src="" alt="">
+      <div class="lightbox-info">
+        <h3 class="lightbox-title"></h3>
+        <p class="lightbox-description"></p>
+        <div class="lightbox-nav">
+          <button class="lightbox-prev">&#8249;</button>
+          <button class="lightbox-next">&#8250;</button>
+        </div>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(lightbox);
+  return lightbox;
+};
+
+// Initialize lightbox
+const lightbox = createLightbox();
+const lightboxImage = lightbox.querySelector(".lightbox-image");
+const lightboxTitle = lightbox.querySelector(".lightbox-title");
+const lightboxDescription = lightbox.querySelector(".lightbox-description");
+const lightboxClose = lightbox.querySelector(".lightbox-close");
+const lightboxPrev = lightbox.querySelector(".lightbox-prev");
+const lightboxNext = lightbox.querySelector(".lightbox-next");
+
+let currentImageIndex = 0;
+let currentImages = [];
+
+// Portfolio item click handlers
+portfolioItems.forEach((item, index) => {
+  const viewLink = item.querySelector(".portfolio-link");
+  const image = item.querySelector("img");
+  const title = item.querySelector("h4").textContent;
+  const description = item.querySelector("p").textContent;
+
+  if (viewLink) {
+    viewLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      openLightbox(image.src, title, description, index);
+    });
+  }
+});
+
+const openLightbox = (src, title, description, index) => {
+  // Get currently visible items for navigation
+  currentImages = Array.from(portfolioItems)
+    .filter((item) => item.style.display !== "none")
+    .map((item) => ({
+      src: item.querySelector("img").src,
+      title: item.querySelector("h4").textContent,
+      description: item.querySelector("p").textContent,
+    }));
+
+  currentImageIndex = currentImages.findIndex((img) => img.src === src);
+
+  lightboxImage.src = src;
+  lightboxTitle.textContent = title;
+  lightboxDescription.textContent = description;
+  lightbox.classList.add("active");
+  document.body.style.overflow = "hidden";
+};
+
+const closeLightbox = () => {
+  lightbox.classList.remove("active");
+  document.body.style.overflow = "auto";
+};
+
+const showPrevImage = () => {
+  currentImageIndex =
+    (currentImageIndex - 1 + currentImages.length) % currentImages.length;
+  const img = currentImages[currentImageIndex];
+  lightboxImage.src = img.src;
+  lightboxTitle.textContent = img.title;
+  lightboxDescription.textContent = img.description;
+};
+
+const showNextImage = () => {
+  currentImageIndex = (currentImageIndex + 1) % currentImages.length;
+  const img = currentImages[currentImageIndex];
+  lightboxImage.src = img.src;
+  lightboxTitle.textContent = img.title;
+  lightboxDescription.textContent = img.description;
+};
+
+// Lightbox event listeners
+lightboxClose.addEventListener("click", closeLightbox);
+lightboxPrev.addEventListener("click", showPrevImage);
+lightboxNext.addEventListener("click", showNextImage);
+
+lightbox.addEventListener("click", (e) => {
+  if (e.target === lightbox) {
+    closeLightbox();
+  }
+});
+
+// Keyboard navigation for lightbox
+document.addEventListener("keydown", (e) => {
+  if (lightbox.classList.contains("active")) {
+    switch (e.key) {
+      case "Escape":
+        closeLightbox();
+        break;
+      case "ArrowLeft":
+        showPrevImage();
+        break;
+      case "ArrowRight":
+        showNextImage();
+        break;
+    }
+  }
 });
 
 // Scroll animations for sections
